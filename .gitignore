@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 .env
+01_FinSight_AI_PRD与PoC技术方案书.md
+02_五维黄金评测集50题与Badcase校准表.csv
+README_三分钟看懂怎么跑怎么讲.md

@@ -488,8 +488,8 @@ def main() -> int:
     parser.add_argument("--api-key", default=None)
     parser.add_argument("--limit", type=int, default=30)
     parser.add_argument("--dry-run", action="store_true", help="Validate dataset and retrieval locally with zero network calls")
-    parser.add_argument("--output-csv", default=str(DEMO_DIR / "finsight_eval_live.csv"))
-    parser.add_argument("--output-md", default=str(DEMO_DIR / "finsight_eval_summary.md"))
+    parser.add_argument("--output-csv", default=str(DEMO_DIR / "eval_results" / "finsight_eval_live.csv"))
+    parser.add_argument("--output-md", default=str(DEMO_DIR / "eval_results" / "finsight_eval_summary.md"))
     parser.add_argument("--output-js", default=str(DEMO_DIR / "live_eval_data.js"))
     args = parser.parse_args()
 
@@ -567,6 +567,7 @@ def main() -> int:
 
     fieldnames = list(rows[0].keys())
     out_csv = Path(args.output_csv)
+    out_csv.parent.mkdir(parents=True, exist_ok=True)
     with out_csv.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
@@ -574,6 +575,7 @@ def main() -> int:
 
     summary = build_summary(rows, args.provider, model, len(selected))
     out_md = Path(args.output_md)
+    out_md.parent.mkdir(parents=True, exist_ok=True)
     write_summary_md(summary, out_md)
 
     out_js = Path(args.output_js)
